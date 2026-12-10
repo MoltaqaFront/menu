@@ -53,7 +53,6 @@ a{color:inherit}
 .icon-btn{flex:none;width:42px;height:42px;border-radius:50%;border:2px solid var(--pink2);background:var(--card);font-size:19px;display:grid;place-items:center;transition:transform .2s,background .2s}
 .icon-btn:hover{transform:scale(1.08) rotate(-6deg)}
 .icon-btn.on{background:var(--pink);border-color:var(--pink);color:#fff}
-.icon-btn.on.music{animation:pulse 1.2s infinite}
 .btn{position:relative;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;gap:10px;text-decoration:none;border:0;border-radius:999px;font-weight:800;padding:13px 26px;font-size:18px;transition:transform .15s,box-shadow .15s}
 .btn svg{width:24px;height:24px}
 .btn:hover{transform:translateY(-2px)}
@@ -302,7 +301,6 @@ textarea{min-height:70px;resize:vertical}
       <a href="#contact">تواصلي معانا</a>
     </nav>
     <div class="tools">
-      <button class="icon-btn music" id="musicBtn" type="button" aria-pressed="false" title="موسيقى">🎵</button>
       <button class="icon-btn" id="sfxBtn" type="button" aria-pressed="true" title="أصوات">🔊</button>
       <a class="btn wa js-wa" href="#" target="_blank" rel="noopener"><span class="wai"></span><span class="t">اطلبي دلوقتي</span></a>
     </div>
@@ -502,7 +500,7 @@ const waUrl = txt => `https://wa.me/${WHATSAPP_NUMBER}` + (txt ? `?text=${encode
 
 /* =================== SOUND (Web Audio — من غير ملفات) =================== */
 const Sound = (() => {
-  let ac, master, delay, sfxOn = load("lolo-sfx", true), musicOn = false, timer, step = 0, nextT = 0;
+  let ac, master, delay, sfxOn = load("lolo-sfx", true);
   function ctx(){
     if (!ac) {
       const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return null;
@@ -533,38 +531,17 @@ const Sound = (() => {
     yay(){ [523.25,659.25,783.99,1046.5,1318.5].forEach((f,i) => tone(f,.35,"triangle",.13,i*.09,null,true)) },
     err(){ tone(300,.12,"square",.05); tone(240,.18,"square",.05,.12) }
   };
-  /* music box — original little tune in C major pentatonic */
-  const N = {G4:392,A4:440,C5:523.25,D5:587.33,E5:659.25,G5:783.99,A5:880,C6:1046.5};
-  const MEL = ["E5","G5","A5","G5","E5","D5","C5","D5","E5","E5","D5",null,"C5","D5","E5","G5","A5","C6","A5","G5","E5","D5","C5",null,
-               "A4","C5","D5","E5","G5","E5","D5","C5","D5","E5","D5","C5","G4","A4","C5",null];
-  const BASS = [261.63,220,174.61,196], BEAT = .3;
-  function sched(){
-    while (nextT < ac.currentTime + .4) {
-      const n = MEL[step % MEL.length], w = nextT - ac.currentTime;
-      if (n) { tone(N[n],.9,"sine",.07,w,null,true); tone(N[n]*2,.35,"sine",.015,w) }
-      if (step % 8 === 0) tone(BASS[(step/8|0) % 4], 2.2, "triangle", .035, w);
-      step++; nextT += BEAT;
-    }
-  }
   return {
     play(n){ if (sfxOn && fx[n]) try { fx[n]() } catch {} },
-    get sfx(){ return sfxOn }, get music(){ return musicOn },
-    toggleSfx(){ sfxOn = !sfxOn; save("lolo-sfx", sfxOn); return sfxOn },
-    toggleMusic(){
-      musicOn = !musicOn;
-      if (musicOn) { if (!ctx()) { musicOn = false; return false } nextT = ac.currentTime + .1; timer = setInterval(sched, 120); }
-      else clearInterval(timer);
-      return musicOn;
-    }
+    get sfx(){ return sfxOn },
+    toggleSfx(){ sfxOn = !sfxOn; save("lolo-sfx", sfxOn); return sfxOn }
   };
 })();
-const sfxBtn = $("#sfxBtn"), musicBtn = $("#musicBtn");
+const sfxBtn = $("#sfxBtn");
 const paintSound = () => {
   sfxBtn.textContent = Sound.sfx ? "🔊" : "🔇"; sfxBtn.setAttribute("aria-pressed", Sound.sfx); sfxBtn.title = Sound.sfx ? "اقفلي الأصوات" : "شغّلي الأصوات";
-  musicBtn.classList.toggle("on", Sound.music); musicBtn.setAttribute("aria-pressed", Sound.music); musicBtn.title = Sound.music ? "وقّفي الموسيقى" : "شغّلي موسيقى";
 };
 sfxBtn.onclick = () => { Sound.toggleSfx(); Sound.play("tick"); paintSound(); toast(Sound.sfx ? "الأصوات اشتغلت 🔊" : "الأصوات اتقفلت 🔇"); };
-musicBtn.onclick = () => { Sound.toggleMusic(); paintSound(); toast(Sound.music ? "موسيقى لطيفة 🎶" : "الموسيقى وقفت"); };
 paintSound();
 
 /* =================== static bits =================== */
