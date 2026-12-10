@@ -572,7 +572,7 @@ $("#ldText").innerHTML = [..."Lolo Kitchen"].map((c,i) => `<span style="--i:${i}
 $("#badge").innerHTML = BADGE;
 $$("[data-art]").forEach(el => el.innerHTML = el.classList.contains("float") ? `<span>${ART[el.dataset.art]}</span>` : ART[el.dataset.art]);
 $$(".wai").forEach(el => { el.innerHTML = WA_ICON; el.style.display = "flex"; });
-$$(".js-wa").forEach(a => a.href = waUrl("أهلاً لولو كيتشن 🌸 عاوزة أسأل عن الطلبات"));
+$$(".js-wa").forEach(a => a.href = waUrl("أهلاً لولو كيتشن ✿ عاوزة أسأل عن الطلبات"));
 $("#call").href = "tel:" + PHONE_NUMBER;
 
 const hideLoader = () => $("#loader").classList.add("done");
@@ -640,36 +640,38 @@ function renderCart(){
 }
 function renderAll(){ Object.keys(ITEMS).forEach(id => renderItem(id)); renderCart(); }
 
-const CAT_ICON = Object.fromEntries(MENU.map(s => [s.name, s.icon]));
+/* WhatsApp message: only "safe" symbols (no 4-byte emoji) — some WhatsApp apps turn those into � */
+const MSG_ICON = { sandwiches:"♨️", extras:"➕", frozen:"❄️", mahshi:"✿" };
+const CAT_ID = Object.fromEntries(MENU.map(s => [s.name, s.id]));
 const LINE = "━━━━━━━━━━━━━━━";
 function orderNo(){ const d = new Date(); return "LK-" + String(d.getMonth()+1).padStart(2,"0") + String(d.getDate()).padStart(2,"0") + "-" + String(d.getHours()*60 + d.getMinutes()).padStart(4,"0"); }
 function orderText(){
   const v = k => form[k].value.trim(), {count,total} = totals(), lines = []; let head = "";
   Object.keys(ITEMS).filter(k => cart[k]).forEach(k => {
-    const it = ITEMS[k], h = it.cat + (it.group ? " · " + it.group : "");
-    if (h !== head) { lines.push("", `${CAT_ICON[it.cat] || "🍽️"} *${h}*`); head = h; }
-    lines.push(`${it.e} ${it.name}`, `      ${cart[k]} × ${it.price} = *${it.price*cart[k]} ج.م*`);
+    const it = ITEMS[k], h = it.cat + (it.group ? " - " + it.group : "");
+    if (h !== head) { lines.push("", `${MSG_ICON[CAT_ID[it.cat]] || "★"} *${h}*`); head = h; }
+    lines.push(`✔️ ${it.name}`, `      ${cart[k]} × ${it.price} = *${it.price*cart[k]} ج.م*`);
   });
   const now = new Date().toLocaleString("ar-EG", { weekday:"long", hour:"numeric", minute:"2-digit", day:"numeric", month:"long" });
   return [
-    "🌸✨ *طلب جديد من لولو كيتشن* ✨🌸",
-    `🧾 رقم الطلب: ${orderNo()}`,
-    `🕒 ${now}`,
+    "✨ *طلب جديد من لولو كيتشن* ✨",
+    `▪️ رقم الطلب: ${orderNo()}`,
+    `⏰ ${now}`,
     LINE,
-    "🛒 *الطلب:*",
+    "⭐ *الطلب:*",
     ...lines,
     "",
     LINE,
-    `📦 عدد القطع: ${count}`,
-    `💰 *الإجمالي: ${total} ج.م*`,
+    `✅ عدد القطع: ${count}`,
+    `⭐ *الإجمالي: ${total} ج.م*`,
     LINE,
-    "👤 *بيانات العميل:*",
+    "☎️ *بيانات العميل:*",
     "▫️ الاسم: " + v("name"),
     "▫️ الموبايل: " + v("phone"),
     "▫️ العنوان: " + v("addr"),
     ...(v("note") ? ["▫️ ملاحظات: " + v("note")] : []),
     LINE,
-    "💖 شكراً إنك اخترتي لولو كيتشن — Made with Love"
+    "❤️ شكراً إنك اخترتي لولو كيتشن - Made with Love"
   ].join("\n");
 }
 function updateSend(){ $("#send").href = waUrl(orderText()); }
@@ -1013,7 +1015,7 @@ $("#qrprint").onclick = () => window.print();
 $("#share").onclick = async () => {
   const url = pageUrl(); Sound.play("tick");
   try {
-    if (navigator.share) await navigator.share({ title:"لولو كيتشن", text:"منيو لولو كيتشن 🌸", url });
+    if (navigator.share) await navigator.share({ title:"لولو كيتشن", text:"منيو لولو كيتشن ✿", url });
     else { await navigator.clipboard.writeText(url); toast("اتنسخ اللينك ✔"); }
   } catch {}
 };
