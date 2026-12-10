@@ -1,0 +1,1022 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>لولو كيتشن · Lolo Kitchen | أكل بيتي معمول بحب</title>
+<meta name="description" content="لولو كيتشن - سندوتشات، محاشي، وتفريزات جاهزة للطبخ. اختاري أكلك وابعتي الطلب على واتساب بضغطة.">
+<meta name="theme-color" content="#e94f8a">
+<meta property="og:title" content="لولو كيتشن · Made with Love">
+<meta property="og:description" content="سندوتشات، محاشي، وتفريزات بيتي. اطلبي على واتساب بضغطة.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>👩‍🍳</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lalezar&family=Tajawal:wght@400;500;700;800&family=Fredoka:wght@600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js" defer></script>
+<style>
+:root{color-scheme:light;
+--bg:#ffe3ee;--pink:#e94f8a;--pink-d:#c23a70;--pink-l:#ff8fb8;--pink2:#ffb3cf;--card:#fff8f3;--ink:#4a2418;--soft:#8a5a4c;
+--chip:#ffd3e3;--cocoa:#5a2d1e;--wa:#25d366;--wa-d:#18a34c;--yel:#ffd34d;--r:26px;--topH:68px}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html{overflow-x:clip;overscroll-behavior-y:none;scroll-padding-top:calc(var(--topH) + 70px)}
+body{margin:0;color:var(--ink);font:17px/1.6 Tajawal,system-ui,sans-serif;overscroll-behavior-y:none;background:var(--bg);
+background-image:linear-gradient(90deg,rgba(255,150,190,.22) 50%,transparent 50%),linear-gradient(rgba(255,150,190,.22) 50%,transparent 50%);background-size:44px 44px}
+body.lock{position:fixed;inset-inline:0;overflow:hidden}
+img,svg{display:block}
+button{font:inherit;cursor:pointer;color:inherit}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--pink);outline-offset:3px}
+.wrap{max-width:1140px;margin:0 auto;padding:0 max(4vw,16px)}
+.logo{font-family:Fredoka,sans-serif;font-weight:700}
+.h{font-family:Lalezar,sans-serif;font-weight:400;line-height:1.15}
+
+/* ===== loader ===== */
+#loader{position:fixed;inset:0;z-index:100;background:var(--pink);display:grid;place-items:center;transition:opacity .6s,visibility .6s}
+#loader.done{opacity:0;visibility:hidden}
+#loader .in{text-align:center;color:#fff}
+#loader .hat{font-size:76px;animation:jump .7s cubic-bezier(.3,1.6,.5,1) infinite alternate}
+#loader .logo{font-size:40px;letter-spacing:1px;direction:ltr}
+#loader .logo span{display:inline-block;animation:wave 1.2s ease-in-out infinite;animation-delay:calc(var(--i)*.08s)}
+
+/* ===== progress + top bar ===== */
+.progress{position:fixed;top:0;inset-inline:0;height:4px;z-index:60;background:linear-gradient(90deg,var(--yel),var(--pink),var(--pink-l));transform-origin:right;transform:scaleX(0)}
+.top{position:sticky;top:0;z-index:35;transition:background .3s,box-shadow .3s}
+.top.solid{background:rgba(255,236,243,.88);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:0 4px 24px rgba(200,60,110,.14)}
+.top .wrap{display:flex;align-items:center;gap:10px;height:var(--topH)}
+.brand{display:flex;align-items:center;gap:8px;text-decoration:none;font-size:24px;color:var(--cocoa)}
+.brand b{color:var(--pink)}
+.brand .hat{font-size:26px;display:inline-block;animation:wob 3s ease-in-out infinite}
+.links{display:flex;gap:2px;margin-inline-start:auto}
+.links a{position:relative;text-decoration:none;font-weight:700;padding:8px 13px;border-radius:999px;color:var(--cocoa);transition:.2s}
+.links a::after{content:"";position:absolute;bottom:3px;inset-inline:30%;height:3px;border-radius:3px;background:var(--pink);transform:scaleX(0);transition:transform .25s}
+.links a:hover::after{transform:scaleX(1)}
+.icon-btn{flex:none;width:42px;height:42px;border-radius:50%;border:2px solid var(--pink2);background:var(--card);font-size:19px;display:grid;place-items:center;transition:transform .2s,background .2s}
+.icon-btn:hover{transform:scale(1.08) rotate(-6deg)}
+.icon-btn.on{background:var(--pink);border-color:var(--pink);color:#fff}
+.icon-btn.on.music{animation:pulse 1.2s infinite}
+.btn{position:relative;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;gap:10px;text-decoration:none;border:0;border-radius:999px;font-weight:800;padding:13px 26px;font-size:18px;transition:transform .15s,box-shadow .15s}
+.btn svg{width:24px;height:24px}
+.btn:hover{transform:translateY(-2px)}
+.btn:active{transform:translateY(3px)}
+.btn.shine::after{content:"";position:absolute;top:0;bottom:0;width:40%;left:-60%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);transform:skewX(-20deg);animation:shine 3.2s ease-in-out infinite;pointer-events:none}
+.btn.wa{background:var(--wa);color:#fff;box-shadow:0 5px 0 var(--wa-d)}
+.btn.pk{background:var(--pink);color:#fff;box-shadow:0 5px 0 var(--pink-d)}
+.btn.ghost{background:var(--card);color:var(--cocoa);border:2px solid var(--pink2);box-shadow:0 5px 0 var(--pink2)}
+.top .btn{padding:9px 16px;font-size:16px;white-space:nowrap}
+.top .btn svg{width:20px;height:20px}
+.tools{display:flex;gap:8px;align-items:center}
+@media(max-width:900px){.links{display:none}.top .tools{margin-inline-start:auto}}
+@media(max-width:440px){.top .btn .t{display:none}.top .btn{padding:9px 11px}.brand{font-size:21px}}
+
+/* ===== hero ===== */
+.hero{position:relative;text-align:center;padding:20px 0 40px;overflow:hidden}
+.hero-in{position:relative;z-index:2}
+.blob{position:absolute;z-index:0;opacity:.75;animation:morph 14s ease-in-out infinite;pointer-events:none}
+.blob.a{width:340px;height:340px;top:0;right:8%;background:radial-gradient(circle,#ff9cc2,transparent 70%)}
+.blob.b{width:300px;height:300px;top:200px;left:4%;background:radial-gradient(circle,#ffe08a,transparent 70%);animation-delay:-5s}
+.blob.c{width:260px;height:260px;bottom:0;right:30%;background:radial-gradient(circle,#ffc4dc,transparent 70%);animation-delay:-9s}
+.badge{display:inline-block;width:min(460px,90vw);animation:pop 1s .2s cubic-bezier(.2,1.4,.4,1) both}
+.badge svg{width:100%;height:auto;filter:drop-shadow(0 14px 22px rgba(200,60,110,.28));animation:bob 5s ease-in-out infinite}
+.ribbon{display:inline-block;margin-top:-6px;background:var(--pink);color:#fff;font-family:Lalezar,sans-serif;font-size:22px;padding:6px 28px;border-radius:999px;box-shadow:0 6px 0 var(--pink-d);animation:pop 1s .45s cubic-bezier(.2,1.4,.4,1) both}
+.hero h1{font-size:clamp(34px,7.2vw,66px);color:var(--cocoa);margin:22px 0 4px}
+.rot{display:inline-grid;vertical-align:bottom;color:var(--pink);position:relative;perspective:400px}
+.rot span{grid-area:1/1;white-space:nowrap;opacity:0;transform:translateY(60%) rotateX(-70deg);transition:.6s cubic-bezier(.2,1.2,.4,1)}
+.rot span.on{opacity:1;transform:none}
+.rot span.out{opacity:0;transform:translateY(-60%) rotateX(70deg)}
+.rot::after{content:"";position:absolute;inset-inline:-4px;bottom:6px;height:14px;background:var(--pink2);z-index:-1;border-radius:8px;transform-origin:right;animation:draw .8s 1.2s both}
+.hero p.lead{max-width:580px;margin:6px auto 26px;color:var(--soft);font-size:clamp(17px,2.4vw,20px);font-weight:500}
+.ctas{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+.up{animation:up .8s both}
+.stats{display:flex;justify-content:center;gap:clamp(10px,4vw,40px);margin:34px auto 0;flex-wrap:wrap}
+.stat{background:rgba(255,248,243,.8);backdrop-filter:blur(6px);border:2px solid #fff;border-radius:22px;padding:12px 20px;min-width:110px;box-shadow:0 8px 20px rgba(233,79,138,.12)}
+.stat b{display:block;font:400 34px/1 Lalezar,sans-serif;color:var(--pink)}
+.stat span{font-size:14px;color:var(--soft);font-weight:700}
+.float{position:absolute;pointer-events:none;z-index:1;will-change:transform}
+.float>span{display:block;animation:fl 6s ease-in-out infinite;animation-delay:inherit}
+.float.h{color:#ff7aa8;opacity:.8}
+.float.f{width:80px}
+@media(max-width:700px){.float.f{width:50px;opacity:.6}.blob{opacity:.5}}
+
+/* ===== marquee ===== */
+.mq-wrap{overflow:hidden;padding:18px 0 26px}
+.marquee{background:var(--pink);color:#fff;overflow:hidden;transform:rotate(-1.5deg) scaleX(1.05);box-shadow:0 8px 0 var(--pink-d);position:relative;z-index:1}
+.marquee.two{background:var(--cocoa);transform:rotate(1.2deg) scaleX(1.05);margin-top:-30px;box-shadow:none;z-index:0}
+.marquee .track{display:flex;width:max-content;animation:mq 42s linear infinite;padding:11px 0}
+.marquee.two .track{animation-direction:reverse;animation-duration:50s;padding-top:30px}
+.marquee span{font-family:Lalezar,sans-serif;font-size:23px;padding:0 16px;white-space:nowrap}
+.marquee span i{font-style:normal;margin-inline-start:28px;opacity:.85}
+
+/* ===== bands & waves ===== */
+.band{position:relative;background:var(--card);margin:60px 0 0}
+.band .wave{position:absolute;inset-inline:0;width:100%;height:60px}
+.band .wave.t{bottom:calc(100% - 1px)}
+.band .wave.b{top:calc(100% - 1px);transform:scaleY(-1)}
+.band .wave path{fill:var(--card)}
+.block{padding:70px 0 10px}
+.band .block{padding:30px 0 40px}
+.kicker{display:inline-block;background:var(--chip);color:var(--pink);font-weight:800;padding:4px 16px;border-radius:999px;font-size:15px}
+.title{font-size:clamp(32px,5.5vw,52px);color:var(--cocoa);margin:10px 0 8px}
+.title b{color:var(--pink);font-weight:400}
+.sub{color:var(--soft);margin:0 0 34px;max-width:600px}
+.center{text-align:center}.center .sub{margin-inline:auto}
+.reveal{opacity:0;transform:translateY(46px) scale(.96);transition:opacity .9s cubic-bezier(.2,.8,.3,1),transform .9s cubic-bezier(.2,1.2,.3,1);transition-delay:var(--d,0s)}
+.reveal.in{opacity:1;transform:none}
+
+.feats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,235px),1fr));gap:20px}
+.feat{background:#fff;border-radius:var(--r);padding:28px 22px;border:2px dashed var(--pink2);text-align:center;transition:transform .35s cubic-bezier(.2,1.4,.4,1),box-shadow .35s,opacity .9s}
+.feat:hover{box-shadow:0 20px 34px rgba(233,79,138,.2)}
+.feat .ic{width:96px;height:80px;margin:0 auto 10px;transition:transform .5s cubic-bezier(.2,1.6,.4,1)}
+.feat:hover .ic{transform:scale(1.15) rotate(-8deg) translateY(-6px)}
+.feat h3{font-family:Lalezar,sans-serif;font-weight:400;font-size:26px;margin:0;color:var(--pink)}
+.feat p{margin:6px 0 0;color:var(--soft)}
+
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:34px 22px;counter-reset:s}
+.step{position:relative;background:var(--card);border-radius:var(--r);padding:34px 22px 24px;box-shadow:0 8px 0 var(--pink2)}
+.step::before{counter-increment:s;content:counter(s,arabic-indic);position:absolute;top:-24px;inset-inline-start:20px;width:50px;height:50px;border-radius:50%;background:var(--pink);color:#fff;display:grid;place-items:center;font:400 28px Lalezar,sans-serif;box-shadow:0 4px 0 var(--pink-d)}
+.step .em{font-size:46px;display:inline-block}
+.step.in .em{animation:jelly .9s calc(var(--d,0s) + .4s) both}
+.step h3{margin:6px 0 2px;font-size:21px;color:var(--cocoa)}
+.step p{margin:0;color:var(--soft);font-size:16px}
+
+/* ===== menu ===== */
+.tabs{position:sticky;top:var(--topH);z-index:20;padding:10px 0;margin-top:10px;background:rgba(255,227,238,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.tabs .wrap{display:flex;gap:10px;align-items:center}
+.tabs .row{flex:1;display:flex;gap:8px;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;padding:3px 2px 6px}
+.tabs .row::-webkit-scrollbar{display:none}
+.tabs a{flex:none;display:flex;align-items:center;gap:6px;text-decoration:none;color:var(--cocoa);background:var(--card);border:2px solid var(--pink2);padding:7px 16px;border-radius:999px;font-weight:700;transition:.25s}
+.tabs a.on{background:var(--pink);border-color:var(--pink);color:#fff;transform:translateY(-2px);box-shadow:0 4px 0 var(--pink-d)}
+.search{flex:none;position:relative;width:min(230px,34vw);margin:0}
+.search input{padding:8px 36px 8px 12px;border-radius:999px;font-size:15px}
+.search::before{content:"🔍";position:absolute;right:12px;top:50%;transform:translateY(-50%);font-size:14px;pointer-events:none}
+@media(max-width:560px){.tabs .wrap{flex-direction:column-reverse;align-items:stretch;gap:8px}.search{width:100%}}
+.noresult{display:none;text-align:center;color:var(--soft);padding:40px 0;font-size:19px}
+.noresult.on{display:block}
+.sec{margin:34px 0 8px}
+.sec.hide,.group.hide,.grid.hide,.item.hide{display:none}
+.sec-h{display:flex;align-items:center;gap:14px;margin-bottom:14px}
+.sec-h .art{width:92px;height:76px;flex:none;animation:wob 4s ease-in-out infinite}
+.sec-h h3{margin:0;font:400 clamp(30px,6vw,42px)/1.05 Lalezar,sans-serif;color:var(--pink)}
+.sec-h small{display:block;color:var(--soft);font:500 15px Tajawal,sans-serif}
+.sec-h .ln{flex:1;height:3px;background:repeating-linear-gradient(90deg,var(--pink2) 0 10px,transparent 10px 18px);border-radius:3px}
+.group{font:400 24px Lalezar,sans-serif;color:var(--cocoa);margin:18px 0 8px;display:flex;align-items:center;gap:8px}
+.group::before,.group::after{content:"♥";color:var(--pink);font-size:15px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,310px),1fr));gap:14px}
+.item{position:relative;display:flex;align-items:center;gap:12px;background:var(--card);border:2px dashed var(--pink2);border-radius:22px;padding:10px 12px;transition:box-shadow .3s,border-color .3s,background .3s,translate .3s;opacity:0}
+.sec.in .item{animation:up .6s calc(var(--i)*50ms) cubic-bezier(.2,1,.3,1) forwards}
+.item:hover{box-shadow:0 12px 24px rgba(233,79,138,.2);border-color:var(--pink);translate:0 -3px}
+.item.has{border-style:solid;border-color:var(--pink);background:#fff}
+.emo{flex:none;width:54px;height:54px;border-radius:18px;background:var(--chip);display:grid;place-items:center;font-size:30px;transition:transform .4s cubic-bezier(.2,1.6,.4,1),background .3s}
+.item:hover .emo{transform:rotate(-12deg) scale(1.12)}
+.item.has .emo{background:var(--pink2)}
+.info{flex:1;display:flex;flex-direction:column;gap:3px;align-items:flex-start}
+.item .nm{font-weight:800;line-height:1.35}
+.price{background:var(--chip);color:var(--cocoa);font-weight:800;padding:1px 11px;border-radius:999px;white-space:nowrap;font-size:15px}
+.price small{font-size:11px;font-weight:500}
+.add{flex:none;width:46px;height:46px;border-radius:50%;border:0;background:var(--pink);color:#fff;font-size:28px;line-height:1;box-shadow:0 4px 0 var(--pink-d);transition:transform .2s}
+.add:hover{transform:rotate(90deg)}
+.add:active{transform:translateY(3px);box-shadow:0 1px 0 var(--pink-d)}
+.qbox{flex:none;display:flex;align-items:center;gap:4px;background:var(--chip);border-radius:999px;padding:3px;animation:pop .35s cubic-bezier(.2,1.6,.4,1)}
+.qbox button{width:38px;height:38px;border-radius:50%;border:0;background:var(--pink);color:#fff;font-size:20px}
+.qbox b{min-width:22px;text-align:center;display:inline-block}
+.bump{animation:bump .35s}
+@media(max-width:600px){.sec-h .art{width:70px;height:58px}.emo{width:46px;height:46px;font-size:26px;border-radius:15px}}
+
+/* ===== QR ===== */
+.qr-card{display:grid;grid-template-columns:auto 1fr;gap:40px;align-items:center;background:var(--card);border-radius:36px;padding:36px;box-shadow:0 14px 0 var(--pink2);position:relative;overflow:hidden}
+.qr-card::before{content:"";position:absolute;inset:auto -60px -60px auto;width:220px;height:220px;border-radius:50%;background:var(--chip)}
+.qr-card>*{position:relative}
+.qr-box{position:relative;width:250px;padding:16px;background:#fff;border-radius:26px;border:3px dashed var(--pink);text-align:center;animation:breathe 3.5s ease-in-out infinite}
+.qr-box::after{content:"";position:absolute;inset-inline:18px;top:18px;height:3px;background:var(--pink);box-shadow:0 0 12px var(--pink);border-radius:3px;animation:scan 2.6s ease-in-out infinite}
+.qr-box canvas{width:100%;height:auto;border-radius:10px}
+.qr-box .cap{font:400 20px Lalezar,sans-serif;color:var(--pink);margin-top:6px}
+.qr-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:18px}
+.qr-cap{display:inline-flex;align-items:center;gap:10px;background:linear-gradient(90deg,var(--pink),var(--pink-l));color:#fff;font:400 clamp(20px,3.4vw,26px) Lalezar,sans-serif;padding:8px 22px;border-radius:18px 18px 18px 4px;box-shadow:0 6px 0 var(--pink-d);transform:rotate(-1.5deg)}
+.qr-cap .spk{display:inline-block;animation:wob 1.4s ease-in-out infinite}
+#catchy{display:inline-block;transition:opacity .35s,transform .35s}
+#catchy.swap{opacity:0;transform:translateY(10px)}
+.qr-tags{list-style:none;display:flex;flex-wrap:wrap;gap:8px;padding:0;margin:16px 0 0}
+.qr-tags li{background:#fff;border:2px dashed var(--pink2);padding:4px 14px;border-radius:999px;font-weight:700;font-size:15px;color:var(--cocoa)}
+@media(max-width:760px){.qr-tags{justify-content:center}}
+@media(max-width:760px){.qr-card{grid-template-columns:1fr;text-align:center;padding:26px 18px}.qr-box{margin:0 auto}.qr-actions{justify-content:center}}
+
+/* ===== contact ===== */
+.contact{background:linear-gradient(135deg,#ff8fb8,var(--pink) 60%,#d93d7a);color:#fff;border-radius:36px;padding:48px 28px;text-align:center;position:relative;overflow:hidden}
+.contact .title{color:#fff}
+.contact p{opacity:.95;margin:0 auto 24px;max-width:520px}
+.contact .bubble{position:absolute;border-radius:50%;background:rgba(255,255,255,.16);animation:fl 7s ease-in-out infinite}
+.contact .big{font-size:64px;display:inline-block;animation:jump 1s cubic-bezier(.3,1.6,.5,1) infinite alternate}
+footer{text-align:center;color:var(--soft);padding:50px 0 110px;font-size:15px}
+footer .brand{justify-content:center;margin-bottom:6px}
+
+/* ===== floating ===== */
+.wa-float{position:fixed;left:18px;bottom:calc(18px + env(safe-area-inset-bottom));z-index:31;width:58px;height:58px;border-radius:50%;background:var(--wa);color:#fff;display:grid;place-items:center;box-shadow:0 8px 20px rgba(24,163,76,.45);transition:bottom .45s cubic-bezier(.2,1.3,.4,1),transform .2s}
+.wa-float:hover{transform:scale(1.1) rotate(-8deg)}
+.wa-float svg{width:32px;height:32px}
+.wa-float::before{content:"";position:absolute;inset:0;border-radius:50%;background:var(--wa);animation:ping 2s infinite;z-index:-1}
+body.has-cart .wa-float{bottom:calc(90px + env(safe-area-inset-bottom))}
+.fab{position:fixed;bottom:calc(18px + env(safe-area-inset-bottom));inset-inline:max(4vw,14px);z-index:30;max-width:560px;margin:0 auto;display:flex;align-items:center;gap:12px;background:var(--pink);color:#fff;border:0;border-radius:999px;padding:12px 22px;font-weight:800;font-size:18px;box-shadow:0 10px 24px rgba(200,40,100,.4);transform:translateY(160%);transition:transform .5s cubic-bezier(.2,1.3,.4,1)}
+.fab.show{transform:none}
+.fab .bk{font-size:24px;display:inline-block}
+.fab.hit .bk{animation:jelly .6s}
+.fab .cnt{background:#fff;color:var(--pink);border-radius:999px;min-width:30px;height:30px;display:grid;place-items:center;padding:0 8px}
+.fab .tot{margin-inline-start:auto;white-space:nowrap}
+.fab .go{font-size:14px;opacity:.85}
+@media(max-width:400px){.fab .go{display:none}}
+.veil{position:fixed;inset:0;z-index:40;background:rgba(60,10,30,.45);backdrop-filter:blur(3px);opacity:0;pointer-events:none;transition:.3s}
+.veil.open{opacity:1;pointer-events:auto}
+.sheet{position:fixed;z-index:50;bottom:0;inset-inline:0;max-width:600px;margin:0 auto;max-height:90vh;max-height:90dvh;overflow:auto;overscroll-behavior:contain;background:var(--card);border-radius:30px 30px 0 0;padding:10px max(4vw,16px) calc(24px + env(safe-area-inset-bottom));transform:translateY(105%);visibility:hidden;transition:transform .5s cubic-bezier(.2,1,.3,1),visibility 0s .5s}
+.sheet.open{transform:none;visibility:visible;transition:transform .5s cubic-bezier(.2,1,.3,1)}
+.sheet .handle{width:54px;height:6px;border-radius:6px;background:var(--pink2);margin:0 auto 12px}
+.sheet h3{font:400 30px Lalezar,sans-serif;color:var(--pink);margin:0 0 10px;display:flex;justify-content:space-between;align-items:center}
+.x{width:44px;height:44px;border-radius:50%;border:0;background:var(--chip);color:var(--cocoa);font-size:22px;transition:transform .3s}
+.x:hover{transform:rotate(90deg)}
+.line{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px dashed var(--pink2)}
+.line .e{font-size:26px}
+.line .nm{flex:1;font-weight:700}
+.line .nm small{color:var(--soft);font-weight:500}
+.line .st{white-space:nowrap;font-weight:800;min-width:72px;text-align:left}
+.empty{text-align:center;color:var(--soft);padding:30px 0}
+.empty .e{font-size:54px;display:inline-block;animation:wob 2s infinite}
+.sum{display:flex;justify-content:space-between;font-size:22px;font-weight:800;margin:14px 0;color:var(--cocoa)}
+label{display:block;font-weight:700;margin:10px 0 4px;font-size:15px}
+input,textarea{width:100%;font:inherit;font-size:16px;padding:11px 14px;border-radius:14px;border:2px solid var(--pink2);background:#fff;color:var(--ink);transition:border-color .2s,box-shadow .2s}
+input:focus,textarea:focus{outline:0;border-color:var(--pink);box-shadow:0 0 0 4px rgba(233,79,138,.15)}
+textarea{min-height:70px;resize:vertical}
+.err{color:#d81b60;font-size:14px;min-height:20px;margin-top:6px}
+.err.on{animation:shake .4s}
+.send{width:100%;margin-top:8px}
+.hint{font-size:13px;color:var(--soft);text-align:center;margin:10px 0 0}
+.clear{background:none;border:0;color:var(--soft);text-decoration:underline;margin-top:10px;width:100%;min-height:44px}
+.flyer{position:fixed;z-index:65;font-size:30px;pointer-events:none;left:0;top:0}
+.spark{position:fixed;z-index:64;pointer-events:none;color:var(--pink);font-size:14px;left:0;top:0}
+.toast{position:fixed;top:84px;left:50%;z-index:70;background:var(--cocoa);color:#fff;padding:10px 20px;border-radius:999px;font-weight:700;transform:translate(-50%,-30px);opacity:0;transition:.35s;pointer-events:none;white-space:nowrap}
+.toast.on{transform:translate(-50%,0);opacity:1}
+
+@keyframes pop{0%{transform:scale(.5);opacity:0}100%{transform:none;opacity:1}}
+@keyframes up{from{opacity:0;transform:translateY(24px) scale(.97)}to{opacity:1;transform:none}}
+@keyframes fl{0%,100%{transform:translateY(0) rotate(-8deg)}50%{transform:translateY(-18px) rotate(8deg)}}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+@keyframes wob{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(5deg)}}
+@keyframes jump{from{transform:translateY(0) scale(1,1)}to{transform:translateY(-18px) scale(.95,1.05)}}
+@keyframes wave{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+@keyframes jelly{0%{transform:scale(1)}30%{transform:scale(1.3,.75)}50%{transform:scale(.8,1.2)}70%{transform:scale(1.1,.9)}100%{transform:scale(1)}}
+@keyframes draw{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes mq{to{transform:translateX(50%)}}
+@keyframes bump{50%{transform:scale(1.4)}}
+@keyframes shake{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+@keyframes ping{0%{transform:scale(1);opacity:.6}100%{transform:scale(1.7);opacity:0}}
+@keyframes pulse{50%{box-shadow:0 0 0 8px rgba(233,79,138,.2)}}
+@keyframes breathe{0%,100%{transform:rotate(-2deg)}50%{transform:rotate(2deg) scale(1.02)}}
+@keyframes scan{0%,100%{transform:translateY(0);opacity:.2}50%{transform:translateY(210px);opacity:.9}}
+@keyframes shine{0%,60%{left:-60%}100%{left:130%}}
+@keyframes morph{0%,100%{border-radius:42% 58% 63% 37%/41% 44% 56% 59%;transform:translate(0,0) rotate(0)}50%{border-radius:60% 40% 35% 65%/55% 60% 40% 45%;transform:translate(30px,-20px) rotate(40deg)}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.reveal,.item{opacity:1!important;transform:none!important}}
+
+/* ===== print: QR poster only ===== */
+#poster{display:none}
+@media print{
+  body{background:#fff}
+  body>*:not(#poster){display:none!important}
+  #poster{display:flex!important;flex-direction:column;align-items:center;justify-content:center;min-height:95vh;text-align:center;color:var(--cocoa)}
+  #poster .logo{font-size:64px;color:var(--cocoa);margin:0}
+  #poster .logo b{color:var(--pink)}
+  #poster img{width:12cm;height:12cm;margin:20px 0}
+  #poster p{font:400 34px Lalezar,sans-serif;color:var(--pink);margin:0}
+}
+</style>
+</head>
+<body>
+
+<div id="loader" aria-hidden="true"><div class="in"><div class="hat">👩‍🍳</div><div class="logo" id="ldText"></div></div></div>
+<div class="progress" id="progress"></div>
+
+<!-- ================= TOP BAR ================= -->
+<header class="top" id="top">
+  <div class="wrap">
+    <a class="brand logo" href="#home"><span class="hat">👩‍🍳</span>Lolo <b>Kitchen</b></a>
+    <nav class="links">
+      <a href="#about">ليه لولو؟</a>
+      <a href="#how">إزاي تطلبي</a>
+      <a href="#menu">المنيو</a>
+      <a href="#qr">QR</a>
+      <a href="#contact">تواصلي معانا</a>
+    </nav>
+    <div class="tools">
+      <button class="icon-btn music" id="musicBtn" type="button" aria-pressed="false" title="موسيقى">🎵</button>
+      <button class="icon-btn" id="sfxBtn" type="button" aria-pressed="true" title="أصوات">🔊</button>
+      <a class="btn wa js-wa" href="#" target="_blank" rel="noopener"><span class="wai"></span><span class="t">اطلبي دلوقتي</span></a>
+    </div>
+  </div>
+</header>
+
+<!-- ================= HERO ================= -->
+<section class="hero wrap" id="home">
+  <span class="blob a"></span><span class="blob b"></span><span class="blob c"></span>
+  <span class="float h" data-depth="2" style="top:30px;right:6%;font-size:34px"><span>♥</span></span>
+  <span class="float h" data-depth="3" style="top:160px;left:7%;font-size:26px;animation-delay:-2s"><span>♥</span></span>
+  <span class="float h" data-depth="1.5" style="top:340px;right:14%;font-size:20px;animation-delay:-4s"><span>♥</span></span>
+  <span class="float f" data-depth="4" data-art="burger" style="top:120px;right:2%;animation-delay:-1s"></span>
+  <span class="float f" data-depth="3" data-art="fries" style="top:40px;left:3%;animation-delay:-3s"></span>
+  <span class="float f" data-depth="5" data-art="pot" style="top:390px;left:8%;animation-delay:-5s"></span>
+  <span class="float f" data-depth="2.5" data-art="chicken" style="top:430px;right:22%;animation-delay:-2.5s"></span>
+
+  <div class="hero-in">
+    <div class="badge" id="badge"></div>
+    <div><span class="ribbon">♥ Made with Love ♥</span></div>
+    <h1 class="h up" style="animation-delay:.6s">أكل بيتي <span class="rot" id="rot"><span class="on">معمول بحب</span><span>طازة كل يوم</span><span>بنفَس البيت</span><span>يفتح النفس</span></span></h1>
+    <p class="lead up" style="animation-delay:.75s">سندوتشات سخنة، محاشي بنفَس البيت، وتفريزات جاهزة للطبخ… اختاري أكلك وابعتي الطلب على واتساب بضغطة واحدة.</p>
+    <div class="ctas up" style="animation-delay:.9s">
+      <a class="btn pk shine" href="#menu">🍔 شوفي المنيو</a>
+      <a class="btn wa js-wa" href="#" target="_blank" rel="noopener"><span class="wai"></span>كلمينا واتساب</a>
+    </div>
+    <div class="stats up" style="animation-delay:1.05s">
+      <div class="stat"><b data-count="0" id="stItems">٠</b><span>صنف في المنيو</span></div>
+      <div class="stat"><b data-count="4">٠</b><span>أقسام لذيذة</span></div>
+      <div class="stat"><b data-count="100" data-suf="٪">٠</b><span>أكل بيتي</span></div>
+    </div>
+  </div>
+</section>
+
+<div class="mq-wrap" aria-hidden="true">
+  <div class="marquee"><div class="track" id="mq1"></div></div>
+  <div class="marquee two"><div class="track" id="mq2"></div></div>
+</div>
+
+<!-- ================= ABOUT ================= -->
+<div class="band" id="about">
+  <svg class="wave t" viewBox="0 0 1440 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 60V30C160 0 320 0 480 25S800 60 960 35 1280 0 1440 20V60Z"/></svg>
+  <section class="block wrap center">
+    <span class="kicker reveal">ليه لولو كيتشن؟</span>
+    <h2 class="h title reveal">طعم البيت <b>في كل لقمة</b></h2>
+    <p class="sub reveal">بنطبخ كل يوم بمكونات طازة وبنفس الحب اللي بنطبخ بيه لأهلنا.</p>
+    <div class="feats">
+      <div class="feat reveal tilt" style="--d:.0s"><div class="ic" data-art="pot"></div><h3>أكل بيتي</h3><p>محاشي وأكلات بالطريقة اللي بتحبيها، من غير أي مواد حافظة.</p></div>
+      <div class="feat reveal tilt" style="--d:.12s"><div class="ic" data-art="burger"></div><h3>سندوتشات سخنة</h3><p>برجر، كبدة، كفتة، وحواوشي… جاهزين لما تجوعي.</p></div>
+      <div class="feat reveal tilt" style="--d:.24s"><div class="ic" data-art="chicken"></div><h3>تفريزات جاهزة</h3><p>بانيه، شيش، كفتة وشاورما… طلّعيها من الفريزر واطبخي في دقايق.</p></div>
+      <div class="feat reveal tilt" style="--d:.36s"><div class="ic" data-art="fries"></div><h3>طلب بضغطة</h3><p>اختاري من المنيو والطلب يوصلنا على واتساب على طول.</p></div>
+    </div>
+  </section>
+  <svg class="wave b" viewBox="0 0 1440 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 60V30C160 0 320 0 480 25S800 60 960 35 1280 0 1440 20V60Z"/></svg>
+</div>
+
+<!-- ================= HOW ================= -->
+<section class="block wrap center" id="how" style="padding-top:100px">
+  <span class="kicker reveal">سهلة جداً</span>
+  <h2 class="h title reveal">إزاي <b>تطلبي؟</b></h2>
+  <p class="sub reveal">٣ خطوات وأكلك يبقى في الطريق.</p>
+  <div class="steps">
+    <div class="step reveal" style="--d:0s"><div class="em">🛒</div><h3>اختاري أكلك</h3><p>دوسي + جنب أي صنف يتضاف للسلة.</p></div>
+    <div class="step reveal" style="--d:.15s"><div class="em">📝</div><h3>اكتبي بياناتك</h3><p>الاسم والموبايل والعنوان وأي ملاحظة.</p></div>
+    <div class="step reveal" style="--d:.3s"><div class="em">💬</div><h3>ابعتي على واتساب</h3><p>الطلب بيتكتب لوحده، انتي بس دوسي إرسال.</p></div>
+  </div>
+</section>
+
+<!-- ================= MENU ================= -->
+<section class="block" id="menu" style="padding-bottom:0">
+  <div class="wrap center">
+    <span class="kicker reveal">المنيو</span>
+    <h2 class="h title reveal">اختاري <b>اللي نفسك فيه</b></h2>
+  </div>
+  <nav class="tabs" aria-label="أقسام المنيو">
+    <div class="wrap">
+      <div class="row" id="tabs"></div>
+      <label class="search"><input id="q" type="search" placeholder="دوّري على أكلة…" aria-label="ابحثي في المنيو"></label>
+    </div>
+  </nav>
+  <div class="wrap" id="sections"></div>
+  <div class="wrap noresult" id="noresult">مفيش أكلة بالاسم ده 🙈 جربي كلمة تانية</div>
+</section>
+
+<!-- ================= QR ================= -->
+<section class="block wrap" id="qr">
+  <div class="qr-card reveal">
+    <div class="qr-box"><canvas id="qrc" width="600" height="600" aria-label="QR code للمنيو"></canvas><div class="cap">امسحي وافتحي المنيو</div></div>
+    <div>
+      <span class="kicker">QR Code</span>
+      <h2 class="h title">المنيو في <b>جيبك</b></h2>
+      <p class="sub" style="margin-bottom:10px">صوّري الكود بكاميرا الموبايل والمنيو يفتح على طول. اطبعيه وحطيه على الترابيزة أو على باب المحل أو ابعتيه لصحابك.</p>
+      <div class="qr-cap" aria-live="polite"><span class="spk">✨</span><span id="catchy">صوّري… اختاري… واطلبي! 📸</span></div>
+      <ul class="qr-tags"><li>📸 صورة واحدة</li><li>🍔 المنيو كله</li><li>💬 طلب على واتساب</li></ul>
+      <div class="qr-actions">
+        <button class="btn pk" id="qrdl" type="button">⬇️ نزّلي الكود</button>
+        <button class="btn ghost" id="qrprint" type="button">🖨️ اطبعي بوستر</button>
+        <button class="btn ghost" id="share" type="button">🔗 شاركي اللينك</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CONTACT ================= -->
+<section class="block wrap" id="contact">
+  <div class="contact reveal">
+    <span class="bubble" style="width:150px;height:150px;top:-40px;right:-30px"></span>
+    <span class="bubble" style="width:90px;height:90px;bottom:-20px;left:8%;animation-delay:-3s"></span>
+    <span class="bubble" style="width:50px;height:50px;top:30%;left:30%;animation-delay:-5s"></span>
+    <div class="big">😋</div>
+    <h2 class="h title">جعانة؟ <span style="opacity:.85">كلمينا!</span></h2>
+    <p>عندك سؤال، طلب كبير لعزومة، أو عاوزة حاجة مش في المنيو؟ ابعتيلنا على واتساب وهنرد عليكي بسرعة.</p>
+    <div class="ctas">
+      <a class="btn wa js-wa shine" href="#" target="_blank" rel="noopener" style="background:#fff;color:var(--wa-d);box-shadow:0 5px 0 rgba(0,0,0,.15)"><span class="wai"></span>ابعتي رسالة واتساب</a>
+      <a class="btn ghost" id="call" href="#" style="border-color:#fff">📞 اتصلي بينا</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <a class="brand logo" href="#home"><span class="hat">👩‍🍳</span>Lolo <b>Kitchen</b></a>
+  لولو كيتشن · كل الأسعار بالجنيه المصري · معمول بحب ♥
+</footer>
+
+<!-- ================= FLOATING ================= -->
+<a class="wa-float js-wa" href="#" target="_blank" rel="noopener" aria-label="تواصلي معانا على واتساب"><span class="wai"></span></a>
+<button class="fab" id="fab" aria-label="افتحي السلة"><span class="bk">🧺</span><span>السلة</span><span class="cnt" id="cnt">٠</span><span class="go">اضغطي للطلب</span><span class="tot" id="tot"></span></button>
+<div class="veil" id="veil"></div>
+<aside class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="سلة الطلبات">
+  <div class="handle"></div>
+  <h3>سلة الطلبات <button class="x" id="close" aria-label="اقفلي">✕</button></h3>
+  <div id="lines"></div>
+  <div class="sum"><span>الإجمالي</span><span id="sum"></span></div>
+  <form id="form" novalidate>
+    <label for="cname">الاسم</label><input id="cname" name="name" autocomplete="name">
+    <label for="cphone">رقم الموبايل</label><input id="cphone" name="phone" type="tel" inputmode="tel" autocomplete="tel">
+    <label for="caddr">العنوان</label><input id="caddr" name="addr" autocomplete="street-address">
+    <label for="cnote">ملاحظات (اختياري)</label><textarea id="cnote" name="note" placeholder="مثلاً: من غير بصل، أو ميعاد الاستلام"></textarea>
+    <div class="err" id="err" role="alert"></div>
+    <a class="btn wa send shine" id="send" href="#" target="_blank" rel="noopener"><span class="wai"></span>ابعتي الطلب على واتساب</a>
+    <button class="btn ghost send" id="receipt" type="button" style="margin-top:12px">📸 ابعتي صورة الفاتورة</button>
+    <p class="hint">الطلب بيوصل لـ لولو كيتشن على واتساب <span dir="ltr">+20 109 042 8420</span> مترتب ومعاه كل بياناتك.</p>
+  </form>
+  <button class="clear" type="button" id="clear">فضّي السلة</button>
+</aside>
+<div class="toast" id="toast"></div>
+<div id="poster"><h1 class="logo">Lolo <b>Kitchen</b></h1><img id="posterImg" alt=""><p>امسح الكود وشوف المنيو واطلب على واتساب ♥</p></div>
+
+<script>
+/* ============ الإعدادات — غيّري دول بس ============ */
+const WHATSAPP_NUMBER = "201090428420";   // رقم واتساب بالصيغة الدولية من غير + ولا مسافات
+const PHONE_NUMBER    = "+201090428420";  // رقم الاتصال
+const SITE_URL        = "";               // لينك الصفحة بعد رفعها (مثلاً https://lolo-kitchen.netlify.app) — لو فاضي هياخد لينك الصفحة الحالية
+/* ================================================== */
+
+const MENU = [
+  { id:"sandwiches", name:"سندوتشات", icon:"🥪", art:"burger", groups:[{ items:[
+    ["برجر بيف مع بطاطس وبيبسي",150],["برجر تشيكن مع بطاطس وبيبسي",145],["كبدة",35],["كفتة حاتي",40],
+    ["كفتة بانيه",35],["كرانشي رانش",40],["حواوشي",40],["بانيه",40],["كباب حلة",60],["جمبري",65],
+    ["سجق",35],["سوسيس",25],["بطاطس",20]] }] },
+  { id:"extras", name:"إضافات", icon:"🍟", art:"fries", groups:[{ items:[
+    ["باكيت بطاطس",35],["بطاطس بالجبنة",50],["مخلل",5],["صوص",5]] }] },
+  { id:"frozen", name:"تفريزات", icon:"❄️", art:"chicken", sub:"جاهزة للطبخ في البيت", groups:[
+    { title:"فراخ", items:[["بانيه",350],["استريس",350],["شيش طاووق",330],["كفتة فراخ",300],["شاورما فراخ",300]] },
+    { title:"لحوم", items:[["كفتة حاتي",350],["كفتة برغل",270],["كفتة رز",250],["كبيبة شامي",300],["شاورما لحمة",450]] }] },
+  { id:"mahshi", name:"محاشي", icon:"🫑", art:"pot", groups:[{ items:[
+    ["محشي كرنب",140],["محشي كوسة",140],["محشي خس",130],["ورق عنب",150],["محشي مشكل",340]] }] },
+];
+const EMOJI = [["برجر","🍔"],["كبدة","🥩"],["كفتة بانيه","🍗"],["كفتة","🍢"],["كرانشي","🍗"],["حواوشي","🥙"],["بانيه","🍗"],["كباب","🍖"],["جمبري","🍤"],["سجق","🌭"],["سوسيس","🌭"],["بالجبنة","🧀"],["بطاطس","🍟"],["مخلل","🥒"],["صوص","🥫"],["استريس","🍗"],["شيش","🍢"],["شاورما","🌯"],["كبيبة","🧆"],["كرنب","🥬"],["كوسة","🥒"],["خس","🥬"],["ورق عنب","🍃"],["مشكل","🫑"]];
+const emojiFor = n => (EMOJI.find(([k]) => n.includes(k)) || [0,"🍽️"])[1];
+
+const ART = {
+  burger:`<svg viewBox="0 0 92 76"><ellipse cx="46" cy="70" rx="36" ry="5" fill="#000" opacity=".08"/><path d="M12 36a34 26 0 0 1 68 0z" fill="#f0a64a"/><path d="M12 36a34 26 0 0 1 68 0" fill="none" stroke="#d98a2e" stroke-width="2"/><g fill="#fff3d6"><circle cx="34" cy="20" r="1.8"/><circle cx="48" cy="16" r="1.8"/><circle cx="58" cy="24" r="1.8"/><circle cx="40" cy="28" r="1.8"/></g><path d="M8 40q8 6 16 0t16 0 16 0 16 0 16 0v4H8z" fill="#7cc04a"/><rect x="10" y="44" width="72" height="5" fill="#ffcf3f"/><rect x="11" y="49" width="70" height="9" rx="4" fill="#6b3a24"/><path d="M12 58h68a6 6 0 0 1-6 8H18a6 6 0 0 1-6-8z" fill="#f0a64a"/></svg>`,
+  fries:`<svg viewBox="0 0 92 76"><g fill="#ffd34d" stroke="#e9a91e" stroke-width="1.5"><rect x="28" y="8" width="7" height="40" rx="2"/><rect x="38" y="4" width="7" height="44" rx="2"/><rect x="48" y="6" width="7" height="42" rx="2"/><rect x="57" y="10" width="7" height="38" rx="2"/></g><path d="M22 34h48l-6 38H28z" fill="#ff7aa8"/><path d="M22 34h48l-1 6H23z" fill="#e94f8a"/><path d="M46 52c-3-4-9-1-6 4l6 5 6-5c3-5-3-8-6-4z" fill="#fff"/></svg>`,
+  chicken:`<svg viewBox="0 0 92 76"><ellipse cx="46" cy="60" rx="40" ry="10" fill="#fff" stroke="#f3b9cf" stroke-width="2"/><path d="M20 50c-4-18 12-30 30-28 16 2 26 12 22 26-2 8-48 10-52 2z" fill="#d9822b"/><path d="M28 34c6-6 18-8 26-4" stroke="#f3b35e" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M70 30l10-8 4 3-9 9" fill="#d9822b"/><circle cx="83" cy="23" r="4" fill="#fff"/><path d="M14 54c4-6 10-6 12-2" fill="#7cc04a"/></svg>`,
+  pot:`<svg viewBox="0 0 92 76"><g transform="rotate(-10 40 30)"><rect x="22" y="12" width="12" height="26" rx="5" fill="#8fbf4a"/><rect x="34" y="10" width="12" height="28" rx="5" fill="#b7d77a"/><rect x="46" y="12" width="12" height="26" rx="5" fill="#6fa23a"/><rect x="58" y="14" width="12" height="24" rx="5" fill="#c9e08c"/></g><path d="M12 36h68c0 22-12 34-34 34S12 58 12 36z" fill="#c4683a"/><rect x="8" y="32" width="76" height="8" rx="4" fill="#a8532a"/><path d="M8 40c-6 0-6 8 0 8M84 40c6 0 6 8 0 8" stroke="#a8532a" stroke-width="4" fill="none"/></svg>`
+};
+const BADGE = `<svg viewBox="0 0 440 250" aria-label="Lolo Kitchen"><defs><linearGradient id="cl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fffaf5"/><stop offset="1" stop-color="#ffe6ef"/></linearGradient></defs>
+<g transform="translate(220 40)"><circle cx="-26" cy="0" r="24" fill="#fff" stroke="#f3b9cf" stroke-width="3"/><circle cx="26" cy="0" r="24" fill="#fff" stroke="#f3b9cf" stroke-width="3"/><circle cx="0" cy="-12" r="28" fill="#fff" stroke="#f3b9cf" stroke-width="3"/><rect x="-38" y="8" width="76" height="22" rx="6" fill="#fff" stroke="#f3b9cf" stroke-width="3"/><path d="M-14 20 L0 14 L14 20 L14 30 L0 24 L-14 30Z" fill="#ff6fa1"/><circle cx="0" cy="22" r="5" fill="#e94f8a"/></g>
+<path d="M60 110 q-30 0 -30 35 q0 35 35 38 q10 40 60 30 q40 30 95 10 q55 30 100 -2 q55 10 62 -38 q30 -10 25 -42 q-5 -30 -40 -30 q-20 -38 -80 -30 q-40 -20 -90 0 q-60 -10 -80 20 q-45 -2 -57 9z" fill="url(#cl)" stroke="#f7a9c6" stroke-width="4" stroke-dasharray="2 8" stroke-linecap="round"/>
+<text x="220" y="140" text-anchor="middle" class="logo" font-size="62" fill="#5a2d1e">Lolo</text>
+<text x="220" y="196" text-anchor="middle" class="logo" font-size="58" fill="#ff4f93" stroke="#fff" stroke-width="2" paint-order="stroke">Kitchen</text>
+<text x="118" y="118" font-size="24" fill="#ff7aa8">♥</text><text x="304" y="118" font-size="24" fill="#ff7aa8">♥</text>
+<g fill="#fff" stroke="#f3b9cf" stroke-width="1.5"><g transform="translate(58 150)"><circle r="7" cx="0" cy="-8"/><circle r="7" cx="8" cy="0"/><circle r="7" cx="0" cy="8"/><circle r="7" cx="-8" cy="0"/><circle r="4" fill="#ffd34d" stroke="none"/></g><g transform="translate(386 160)"><circle r="7" cx="0" cy="-8"/><circle r="7" cx="8" cy="0"/><circle r="7" cx="0" cy="8"/><circle r="7" cx="-8" cy="0"/><circle r="4" fill="#ffd34d" stroke="none"/></g></g></svg>`;
+const WA_ICON = `<svg viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.7c-2 0-4-.6-5.7-1.6l-.4-.2-3.9 1 1-3.8-.3-.4A10.7 10.7 0 1 1 16 26.7zm5.9-8c-.3-.2-1.9-1-2.2-1s-.5-.2-.7.2l-1 1.2c-.2.2-.4.2-.7 0a8.8 8.8 0 0 1-4.4-3.8c-.3-.6.3-.5 1-1.7.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6 0-.9.4-.3.3-1.1 1.1-1.1 2.7s1.2 3.1 1.3 3.3c.2.2 2.3 3.5 5.5 4.9 2 .9 2.8 1 3.9.8.6-.1 1.9-.8 2.2-1.5.3-.8.3-1.4.2-1.5l-.8-.5z"/></svg>`;
+
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const RM = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const FINE = matchMedia("(pointer: fine)").matches;
+const ar = n => n.toLocaleString("ar-EG");
+const fmt = n => ar(n) + " ج.م";
+const load = (k,d) => { try { const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch { return d; } };
+const save = (k,v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} };
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const pageUrl = () => SITE_URL || (location.origin + location.pathname);
+const waUrl = txt => `https://wa.me/${WHATSAPP_NUMBER}` + (txt ? `?text=${encodeURIComponent(txt)}` : "");
+
+/* =================== SOUND (Web Audio — من غير ملفات) =================== */
+const Sound = (() => {
+  let ac, master, delay, sfxOn = load("lolo-sfx", true), musicOn = false, timer, step = 0, nextT = 0;
+  function ctx(){
+    if (!ac) {
+      const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return null;
+      ac = new AC(); master = ac.createGain(); master.gain.value = .9; master.connect(ac.destination);
+      delay = ac.createDelay(); delay.delayTime.value = .28;
+      const fb = ac.createGain(); fb.gain.value = .28; const wet = ac.createGain(); wet.gain.value = .35;
+      delay.connect(fb); fb.connect(delay); delay.connect(wet); wet.connect(master);
+    }
+    if (ac.state === "suspended") ac.resume();
+    return ac;
+  }
+  function tone(f, dur=.15, type="sine", vol=.15, when=0, slide, echo){
+    const c = ctx(); if (!c) return;
+    const t = c.currentTime + Math.max(0, when), o = c.createOscillator(), g = c.createGain();
+    o.type = type; o.frequency.setValueAtTime(f, t);
+    if (slide) o.frequency.exponentialRampToValueAtTime(slide, t + dur);
+    g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(vol, t + .012); g.gain.exponentialRampToValueAtTime(.0001, t + dur);
+    o.connect(g); g.connect(master); if (echo) g.connect(delay);
+    o.start(t); o.stop(t + dur + .05);
+  }
+  const fx = {
+    pop(){ tone(520,.13,"sine",.22,0,1100); tone(1560,.09,"triangle",.06,.04) },
+    plop(){ tone(700,.14,"sine",.16,0,260) },
+    tick(){ tone(1500,.05,"triangle",.05) },
+    open(){ tone(330,.22,"sine",.1,0,760); tone(990,.18,"triangle",.05,.1,1320,true) },
+    close(){ tone(760,.2,"sine",.08,0,330) },
+    bubble(){ [0,.06,.12].forEach((w,i) => tone(800+i*260,.08,"sine",.08,w,1200+i*300)) },
+    yay(){ [523.25,659.25,783.99,1046.5,1318.5].forEach((f,i) => tone(f,.35,"triangle",.13,i*.09,null,true)) },
+    err(){ tone(300,.12,"square",.05); tone(240,.18,"square",.05,.12) }
+  };
+  /* music box — original little tune in C major pentatonic */
+  const N = {G4:392,A4:440,C5:523.25,D5:587.33,E5:659.25,G5:783.99,A5:880,C6:1046.5};
+  const MEL = ["E5","G5","A5","G5","E5","D5","C5","D5","E5","E5","D5",null,"C5","D5","E5","G5","A5","C6","A5","G5","E5","D5","C5",null,
+               "A4","C5","D5","E5","G5","E5","D5","C5","D5","E5","D5","C5","G4","A4","C5",null];
+  const BASS = [261.63,220,174.61,196], BEAT = .3;
+  function sched(){
+    while (nextT < ac.currentTime + .4) {
+      const n = MEL[step % MEL.length], w = nextT - ac.currentTime;
+      if (n) { tone(N[n],.9,"sine",.07,w,null,true); tone(N[n]*2,.35,"sine",.015,w) }
+      if (step % 8 === 0) tone(BASS[(step/8|0) % 4], 2.2, "triangle", .035, w);
+      step++; nextT += BEAT;
+    }
+  }
+  return {
+    play(n){ if (sfxOn && fx[n]) try { fx[n]() } catch {} },
+    get sfx(){ return sfxOn }, get music(){ return musicOn },
+    toggleSfx(){ sfxOn = !sfxOn; save("lolo-sfx", sfxOn); return sfxOn },
+    toggleMusic(){
+      musicOn = !musicOn;
+      if (musicOn) { if (!ctx()) { musicOn = false; return false } nextT = ac.currentTime + .1; timer = setInterval(sched, 120); }
+      else clearInterval(timer);
+      return musicOn;
+    }
+  };
+})();
+const sfxBtn = $("#sfxBtn"), musicBtn = $("#musicBtn");
+const paintSound = () => {
+  sfxBtn.textContent = Sound.sfx ? "🔊" : "🔇"; sfxBtn.setAttribute("aria-pressed", Sound.sfx); sfxBtn.title = Sound.sfx ? "اقفلي الأصوات" : "شغّلي الأصوات";
+  musicBtn.classList.toggle("on", Sound.music); musicBtn.setAttribute("aria-pressed", Sound.music); musicBtn.title = Sound.music ? "وقّفي الموسيقى" : "شغّلي موسيقى";
+};
+sfxBtn.onclick = () => { Sound.toggleSfx(); Sound.play("tick"); paintSound(); toast(Sound.sfx ? "الأصوات اشتغلت 🔊" : "الأصوات اتقفلت 🔇"); };
+musicBtn.onclick = () => { Sound.toggleMusic(); paintSound(); toast(Sound.music ? "موسيقى لطيفة 🎶" : "الموسيقى وقفت"); };
+paintSound();
+
+/* =================== static bits =================== */
+$("#ldText").innerHTML = [..."Lolo Kitchen"].map((c,i) => `<span style="--i:${i}">${c === " " ? "&nbsp;" : c}</span>`).join("");
+$("#badge").innerHTML = BADGE;
+$$("[data-art]").forEach(el => el.innerHTML = el.classList.contains("float") ? `<span>${ART[el.dataset.art]}</span>` : ART[el.dataset.art]);
+$$(".wai").forEach(el => { el.innerHTML = WA_ICON; el.style.display = "flex"; });
+$$(".js-wa").forEach(a => a.href = waUrl("أهلاً لولو كيتشن 🌸 عاوزة أسأل عن الطلبات"));
+$("#call").href = "tel:" + PHONE_NUMBER;
+
+const hideLoader = () => $("#loader").classList.add("done");
+addEventListener("load", () => setTimeout(hideLoader, RM ? 0 : 500));
+setTimeout(hideLoader, 2500);
+
+/* =================== items =================== */
+const ITEMS = {};
+MENU.forEach(s => s.groups.forEach((g,gi) => g.items.forEach(([name,price],i) => {
+  const id = `${s.id}-${gi}-${i}`; ITEMS[id] = { id, name, price, cat:s.name, group:g.title || "", e:emojiFor(name) };
+})));
+$("#stItems").dataset.count = Object.keys(ITEMS).length;
+const uniq = Object.values(ITEMS).filter((v,i,a) => a.findIndex(x => x.name === v.name) === i);
+const mq = list => [...list, ...list].map(it => `<span>${it.e} ${esc(it.name)}<i>♥</i></span>`).join("");
+$("#mq1").innerHTML = mq(uniq);
+$("#mq2").innerHTML = mq([...uniq].reverse());
+
+/* =================== render menu =================== */
+$("#tabs").innerHTML = MENU.map(s => `<a href="#${s.id}" data-t="${s.id}"><span>${s.icon}</span>${s.name}</a>`).join("");
+$("#sections").innerHTML = MENU.map(s => `
+  <section class="sec" id="${s.id}" data-sec>
+    <div class="sec-h"><div class="art">${ART[s.art]}</div><h3>${s.name}${s.sub ? `<small>${s.sub}</small>` : ""}</h3><span class="ln"></span></div>
+    ${s.groups.map((g,gi) => `${g.title ? `<div class="group">${g.title}</div>` : ""}<div class="grid">
+      ${g.items.map(([name,price],i) => { const id = `${s.id}-${gi}-${i}`; return `<div class="item" data-id="${id}" style="--i:${i}">
+        <span class="emo">${ITEMS[id].e}</span>
+        <span class="info"><span class="nm">${esc(name)}</span><span class="price">${ar(price)} <small>ج.م</small></span></span>
+        <span class="q"></span></div>`; }).join("")}
+    </div>`).join("")}
+  </section>`).join("");
+
+/* =================== cart =================== */
+let cart = load("lolo-cart", {}) || {};
+Object.keys(cart).forEach(k => { if (!ITEMS[k] || !(cart[k] > 0)) delete cart[k]; });
+const form = $("#form");
+const f0 = load("lolo-form", {}) || {};
+["name","phone","addr","note"].forEach(k => form[k].value = f0[k] || "");
+
+const qtyHtml = (id, q, label) => q
+  ? `<span class="qbox"><button type="button" data-dec="${id}" aria-label="قللي ${esc(label)}">−</button><b>${ar(q)}</b><button type="button" data-inc="${id}" aria-label="زودي ${esc(label)}">+</button></span>`
+  : `<button type="button" class="add" data-inc="${id}" aria-label="ضيفي ${esc(label)} للسلة">+</button>`;
+
+function totals(){ let count=0,total=0; for (const k in cart){ count+=cart[k]; total+=cart[k]*ITEMS[k].price; } return {count,total}; }
+
+function renderItem(id, bump){
+  const el = document.querySelector(`.item[data-id="${id}"]`); if (!el) return;
+  const q = cart[id] || 0, slot = el.querySelector(".q"), had = !!slot.querySelector(".qbox");
+  if (had && q) slot.querySelector("b").textContent = ar(q);
+  else slot.innerHTML = qtyHtml(id, q, ITEMS[id].name);
+  el.classList.toggle("has", q > 0);
+  if (bump && q) { const b = slot.querySelector("b"); b.classList.remove("bump"); void b.offsetWidth; b.classList.add("bump"); }
+}
+function renderCart(){
+  save("lolo-cart", cart);
+  const {count,total} = totals();
+  $("#cnt").textContent = ar(count); $("#tot").textContent = fmt(total); $("#sum").textContent = fmt(total);
+  $("#fab").classList.toggle("show", count > 0);
+  document.body.classList.toggle("has-cart", count > 0);
+  const ids = Object.keys(ITEMS).filter(k => cart[k]);
+  $("#lines").innerHTML = ids.length ? ids.map(k => `<div class="line">
+      <span class="e">${ITEMS[k].e}</span>
+      <span class="nm">${esc(ITEMS[k].name)}<br><small>${ITEMS[k].cat}${ITEMS[k].group ? " · " + ITEMS[k].group : ""}</small></span>
+      ${qtyHtml(k, cart[k], ITEMS[k].name)}<span class="st">${fmt(ITEMS[k].price*cart[k])}</span></div>`).join("")
+    : `<div class="empty"><span class="e">🧺</span><br>السلة فاضية لسه<br>ضيفي أصناف من المنيو</div>`;
+  updateSend();
+}
+function renderAll(){ Object.keys(ITEMS).forEach(id => renderItem(id)); renderCart(); }
+
+const CAT_ICON = Object.fromEntries(MENU.map(s => [s.name, s.icon]));
+const LINE = "━━━━━━━━━━━━━━━";
+function orderNo(){ const d = new Date(); return "LK-" + String(d.getMonth()+1).padStart(2,"0") + String(d.getDate()).padStart(2,"0") + "-" + String(d.getHours()*60 + d.getMinutes()).padStart(4,"0"); }
+function orderText(){
+  const v = k => form[k].value.trim(), {count,total} = totals(), lines = []; let head = "";
+  Object.keys(ITEMS).filter(k => cart[k]).forEach(k => {
+    const it = ITEMS[k], h = it.cat + (it.group ? " · " + it.group : "");
+    if (h !== head) { lines.push("", `${CAT_ICON[it.cat] || "🍽️"} *${h}*`); head = h; }
+    lines.push(`${it.e} ${it.name}`, `      ${cart[k]} × ${it.price} = *${it.price*cart[k]} ج.م*`);
+  });
+  const now = new Date().toLocaleString("ar-EG", { weekday:"long", hour:"numeric", minute:"2-digit", day:"numeric", month:"long" });
+  return [
+    "🌸✨ *طلب جديد من لولو كيتشن* ✨🌸",
+    `🧾 رقم الطلب: ${orderNo()}`,
+    `🕒 ${now}`,
+    LINE,
+    "🛒 *الطلب:*",
+    ...lines,
+    "",
+    LINE,
+    `📦 عدد القطع: ${count}`,
+    `💰 *الإجمالي: ${total} ج.م*`,
+    LINE,
+    "👤 *بيانات العميل:*",
+    "▫️ الاسم: " + v("name"),
+    "▫️ الموبايل: " + v("phone"),
+    "▫️ العنوان: " + v("addr"),
+    ...(v("note") ? ["▫️ ملاحظات: " + v("note")] : []),
+    LINE,
+    "💖 شكراً إنك اخترتي لولو كيتشن — Made with Love"
+  ].join("\n");
+}
+function updateSend(){ $("#send").href = waUrl(orderText()); }
+
+/* ===== receipt picture (PNG) ===== */
+function receiptCanvas(){
+  const ids = Object.keys(ITEMS).filter(k => cart[k]), {count,total} = totals(), v = k => form[k].value.trim();
+  const W = 1080, P = 70, rowH = 92, F = "Tajawal, system-ui, sans-serif";
+  const info = [["👤", v("name")], ["📞", v("phone")], ["📍", v("addr")], ...(v("note") ? [["📝", v("note")]] : [])];
+  const H = 430 + ids.length * rowH + 220 + info.length * 64 + 150;
+  const cv = document.createElement("canvas"); cv.width = W; cv.height = H;
+  const c = cv.getContext("2d"); c.direction = "rtl";
+  const rr = (x,y,w,h,r) => { c.beginPath(); if (c.roundRect) c.roundRect(x,y,w,h,r); else c.rect(x,y,w,h); };
+  // background gingham
+  c.fillStyle = "#ffe3ee"; c.fillRect(0,0,W,H);
+  c.fillStyle = "rgba(255,150,190,.22)";
+  for (let x=0;x<W;x+=44) c.fillRect(x,0,22,H);
+  for (let y=0;y<H;y+=44) c.fillRect(0,y,W,22);
+  // card
+  c.fillStyle = "#fff8f3"; rr(40,40,W-80,H-80,48); c.fill();
+  c.strokeStyle = "#ffb3cf"; c.lineWidth = 4; c.setLineDash([4,14]); c.lineCap = "round"; rr(60,60,W-120,H-120,38); c.stroke(); c.setLineDash([]);
+  // header
+  c.textAlign = "center";
+  c.font = "90px sans-serif"; c.fillText("👩‍🍳", W/2, 175);
+  c.font = "700 72px Fredoka, sans-serif"; c.fillStyle = "#5a2d1e"; c.fillText("Lolo", W/2 - 120, 265);
+  c.fillStyle = "#e94f8a"; c.fillText("Kitchen", W/2 + 95, 265);
+  c.font = `800 30px ${F}`; c.fillStyle = "#8a5a4c";
+  c.fillText(`فاتورة طلب · ${orderNo()} · ${new Date().toLocaleDateString("ar-EG")}`, W/2, 320);
+  let y = 380;
+  c.strokeStyle = "#ffb3cf"; c.lineWidth = 3; c.setLineDash([12,10]); c.beginPath(); c.moveTo(P+30,y); c.lineTo(W-P-30,y); c.stroke(); c.setLineDash([]);
+  y += 30;
+  // items
+  ids.forEach((k,i) => {
+    const it = ITEMS[k];
+    if (i % 2 === 0) { c.fillStyle = "#ffe9f1"; rr(P+10, y, W-2*P-20, rowH-12, 22); c.fill(); }
+    c.textAlign = "right"; c.font = "46px sans-serif"; c.fillStyle = "#000"; c.fillText(it.e, W-P-30, y+58);
+    c.font = `800 34px ${F}`; c.fillStyle = "#4a2418"; c.fillText(it.name.length > 26 ? it.name.slice(0,25) + "…" : it.name, W-P-100, y+44);
+    c.font = `500 26px ${F}`; c.fillStyle = "#8a5a4c"; c.fillText(`${ar(cart[k])} × ${ar(it.price)} ج.م`, W-P-100, y+76);
+    c.textAlign = "left"; c.font = `800 34px ${F}`; c.fillStyle = "#e94f8a"; c.fillText(fmt(it.price*cart[k]), P+36, y+56);
+    y += rowH;
+  });
+  // total
+  y += 20;
+  c.fillStyle = "#e94f8a"; rr(P+10, y, W-2*P-20, 120, 34); c.fill();
+  c.fillStyle = "#fff"; c.textAlign = "right"; c.font = `400 46px Lalezar, ${F}`; c.fillText(`الإجمالي · ${ar(count)} قطعة`, W-P-40, y+76);
+  c.textAlign = "left"; c.font = `800 50px ${F}`; c.fillText(fmt(total), P+40, y+78);
+  y += 180;
+  // customer info
+  c.textAlign = "right"; c.font = `400 40px Lalezar, ${F}`; c.fillStyle = "#5a2d1e"; c.fillText("بيانات العميل ♥", W-P-30, y); y += 60;
+  info.forEach(([ic, val]) => {
+    c.font = "34px sans-serif"; c.fillText(ic, W-P-30, y);
+    c.font = `700 32px ${F}`; c.fillStyle = "#4a2418"; c.fillText(val.length > 40 ? val.slice(0,39) + "…" : val, W-P-90, y);
+    c.fillStyle = "#5a2d1e"; y += 64;
+  });
+  // footer
+  c.textAlign = "center"; c.font = `400 36px Lalezar, ${F}`; c.fillStyle = "#e94f8a";
+  c.fillText("شكراً إنك اخترتي لولو كيتشن · Made with Love ♥", W/2, H - 100);
+  return cv;
+}
+async function sendReceipt(){
+  if (!validate()) return;
+  const cv = receiptCanvas();
+  const blob = await new Promise(r => cv.toBlob(r, "image/png"));
+  const file = new File([blob], `lolo-order-${orderNo()}.png`, { type:"image/png" });
+  Sound.play("yay"); confetti();
+  if (navigator.canShare && navigator.canShare({ files:[file] })) {
+    try { await navigator.share({ files:[file], text: orderText() }); toast("اختاري واتساب وابعتيها لـ لولو كيتشن 💬"); } catch {}
+  } else {
+    const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = file.name; a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+    toast("الصورة اتنزلت 📸 ابعتيها مع الطلب على واتساب");
+  }
+}
+
+/* the food emoji jumps into the basket */
+function flyToCart(fromEl, emoji){
+  const fab = $("#fab");
+  fab.classList.remove("hit"); void fab.offsetWidth; fab.classList.add("hit");
+  if (RM || !fromEl || !fromEl.isConnected) return;
+  const a = fromEl.getBoundingClientRect(), b = fab.getBoundingClientRect();
+  const sx = a.left + a.width/2 - 15, sy = a.top + a.height/2 - 18;
+  let tx = b.right - 50, ty = b.top + 6;
+  if (ty > innerHeight - 20) { tx = innerWidth/2; ty = innerHeight - 60; }
+  const el = document.createElement("span"); el.className = "flyer"; el.textContent = emoji; document.body.appendChild(el);
+  const mx = (sx + tx)/2, my = Math.min(sy, ty) - 140;
+  el.animate([
+    { transform:`translate(${sx}px,${sy}px) scale(1) rotate(0)`, opacity:1 },
+    { transform:`translate(${mx}px,${my}px) scale(1.5) rotate(-25deg)`, opacity:1, offset:.45 },
+    { transform:`translate(${tx}px,${ty}px) scale(.4) rotate(20deg)`, opacity:.3 }
+  ], { duration:750, easing:"cubic-bezier(.3,.7,.4,1)" }).onfinish = () => el.remove();
+  burst(sx + 15, sy + 10, 6, ["♥","✦"]);
+}
+function burst(x, y, n=8, chars=["♥"]){
+  if (RM) return;
+  for (let i=0;i<n;i++){
+    const s = document.createElement("span"); s.className = "spark"; s.textContent = chars[i % chars.length];
+    document.body.appendChild(s);
+    const ang = Math.PI*2*i/n + Math.random()*.5, d = 30 + Math.random()*30;
+    s.animate([{ transform:`translate(${x}px,${y}px) scale(.6)`, opacity:1 },
+               { transform:`translate(${x+Math.cos(ang)*d}px,${y+Math.sin(ang)*d}px) scale(1.2)`, opacity:0 }],
+      { duration:600, easing:"ease-out" }).onfinish = () => s.remove();
+  }
+}
+function confetti(){
+  if (RM) return;
+  const chars = ["♥","🌸","✦","🍔","🍟","💖","⭐"];
+  for (let i=0;i<46;i++){
+    const s = document.createElement("span"); s.className = "spark";
+    s.textContent = chars[i % chars.length]; s.style.fontSize = (14 + Math.random()*16) + "px";
+    s.style.color = ["#e94f8a","#ffd34d","#ff8fb8","#5a2d1e"][i%4];
+    document.body.appendChild(s);
+    const x = Math.random()*innerWidth, drift = (Math.random()-.5)*200, rot = (Math.random()-.5)*720;
+    s.animate([{ transform:`translate(${x}px,-40px) rotate(0)`, opacity:1 },
+               { transform:`translate(${x+drift}px,${innerHeight+40}px) rotate(${rot}deg)`, opacity:.8 }],
+      { duration:1800 + Math.random()*1400, delay:Math.random()*400, easing:"cubic-bezier(.25,.6,.4,1)", fill:"backwards" }).onfinish = () => s.remove();
+  }
+}
+
+function inc(id, btn){
+  const rectSrc = btn && btn.closest(".item") ? btn.closest(".item").querySelector(".emo") : btn;
+  cart[id] = (cart[id] || 0) + 1;
+  Sound.play("pop"); flyToCart(rectSrc, ITEMS[id].e);
+  renderItem(id, true); renderCart();
+}
+function dec(id){ if (!cart[id]) return; cart[id]--; if (cart[id] <= 0) delete cart[id]; renderItem(id, true); renderCart(); Sound.play("plop"); }
+
+document.addEventListener("click", e => {
+  const a = e.target.closest("[data-inc]"), d = e.target.closest("[data-dec]");
+  if (a) inc(a.dataset.inc, a); else if (d) dec(d.dataset.dec);
+});
+let lastFocus, lockY = 0;
+function lockBody(on){
+  const b = document.body;
+  if (on) { lockY = scrollY; b.style.top = -lockY + "px"; b.classList.add("lock"); }
+  else { b.classList.remove("lock"); b.style.top = ""; window.scrollTo({ top: lockY, behavior: "instant" }); }
+}
+const setOpen = o => {
+  const sh = $("#sheet"); if (sh.classList.contains("open") === o) return;
+  sh.classList.toggle("open", o); $("#veil").classList.toggle("open", o); lockBody(o);
+  Sound.play(o ? "open" : "close");
+  if (o) { lastFocus = document.activeElement; setTimeout(() => $("#close").focus({ preventScroll:true }), 60); }
+  else if (lastFocus && lastFocus.isConnected) lastFocus.focus({ preventScroll:true });
+};
+$("#fab").onclick = () => setOpen(true);
+$("#veil").onclick = $("#close").onclick = () => setOpen(false);
+document.addEventListener("keydown", e => e.key === "Escape" && setOpen(false));
+$("#clear").onclick = () => { cart = {}; renderAll(); Sound.play("plop"); };
+form.addEventListener("input", () => {
+  save("lolo-form", Object.fromEntries(["name","phone","addr","note"].map(k => [k, form[k].value])));
+  $("#err").textContent = ""; updateSend();
+});
+form.addEventListener("submit", e => e.preventDefault());
+function validate(){
+  const {count} = totals(); let msg = "";
+  if (!count) msg = "السلة فاضية، ضيفي أصناف الأول.";
+  else if (!form.name.value.trim() || !form.phone.value.trim() || !form.addr.value.trim()) msg = "من فضلك اكتبي الاسم والموبايل والعنوان.";
+  const er = $("#err");
+  if (msg) { er.textContent = msg; er.classList.remove("on"); void er.offsetWidth; er.classList.add("on"); Sound.play("err"); return false; }
+  return true;
+}
+$("#send").addEventListener("click", e => {
+  if (!validate()) { e.preventDefault(); return; }
+  Sound.play("yay"); confetti();
+});
+$("#receipt").addEventListener("click", sendReceipt);
+$$(".js-wa").forEach(a => a.addEventListener("click", () => Sound.play("bubble")));
+renderAll();
+
+/* =================== search =================== */
+const norm = s => s.replace(/[أإآ]/g,"ا").replace(/ة/g,"ه").replace(/ى/g,"ي").trim();
+$("#q").addEventListener("input", e => {
+  const q = norm(e.target.value); let any = false;
+  $$(".sec").forEach(sec => {
+    let secAny = false;
+    sec.querySelectorAll(".grid").forEach(grid => {
+      let gAny = false;
+      grid.querySelectorAll(".item").forEach(it => {
+        const ok = !q || norm(ITEMS[it.dataset.id].name).includes(q);
+        it.classList.toggle("hide", !ok); if (ok) gAny = true;
+      });
+      grid.classList.toggle("hide", !gAny);
+      const g = grid.previousElementSibling; if (g && g.classList.contains("group")) g.classList.toggle("hide", !gAny);
+      if (gAny) secAny = true;
+    });
+    sec.classList.toggle("hide", !secAny); if (secAny) { any = true; sec.classList.add("in"); }
+  });
+  $("#noresult").classList.toggle("on", !any);
+});
+
+/* =================== scroll: progress, top bar, reveal, spy =================== */
+const topBar = $("#top"), prog = $("#progress");
+let ticking = false;
+function onScroll(){
+  ticking = false;
+  const h = document.documentElement.scrollHeight - innerHeight;
+  prog.style.transform = `scaleX(${h > 0 ? Math.min(1, scrollY / h) : 0})`;
+  topBar.classList.toggle("solid", scrollY > 30);
+  if (FINE && !RM && scrollY < innerHeight * 1.2) parallax();
+  spyCheck();
+}
+addEventListener("scroll", () => { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive:true });
+
+const rev = new IntersectionObserver(es => es.forEach(e => {
+  if (!e.isIntersecting) return;
+  e.target.classList.add("in"); rev.unobserve(e.target);
+  if (e.target.classList.contains("stats")) countUp();
+}), { threshold:.1 });
+$$(".reveal,[data-sec],.stats").forEach(el => rev.observe(el));
+
+/* tab spy — moves only the tab row (never the page), and only when the active section really changes */
+const tabsRow = $("#tabs"); let activeSec = "";
+function setActive(id){
+  if (id === activeSec) return; activeSec = id;
+  let on;
+  $$("#tabs a").forEach(a => { const m = a.dataset.t === id; a.classList.toggle("on", m); if (m) on = a; });
+  if (on) {
+    const rr = tabsRow.getBoundingClientRect(), r = on.getBoundingClientRect();
+    const delta = (r.left + r.width/2) - (rr.left + rr.width/2);
+    if (Math.abs(delta) > 4) tabsRow.scrollBy({ left: delta, behavior: RM ? "auto" : "smooth" });
+  }
+}
+const secEls = $$("[data-sec]");
+function spyCheck(){
+  const menu = $("#menu").getBoundingClientRect();
+  if (menu.bottom < 0 || menu.top > innerHeight) return;           // menu not on screen: leave tabs alone
+  const line = $("#top").offsetHeight + $(".tabs").offsetHeight + 40;
+  let cur = "";
+  for (const s of secEls) if (!s.classList.contains("hide") && s.getBoundingClientRect().top <= line) cur = s.id;
+  setActive(cur || (secEls.find(s => !s.classList.contains("hide")) || secEls[0]).id);
+}
+$$("#tabs a").forEach(a => a.addEventListener("click", () => Sound.play("tick")));
+
+/* in-page links scroll smoothly by JS (CSS smooth-scroll misbehaves on some phones) */
+document.addEventListener("click", e => {
+  const a = e.target.closest('a[href^="#"]'); if (!a) return;
+  const id = a.getAttribute("href").slice(1), t = id && document.getElementById(id); if (!t) return;
+  e.preventDefault();
+  const inMenu = t.hasAttribute("data-sec");
+  const off = inMenu ? $("#top").offsetHeight + $(".tabs").offsetHeight + 10 : $("#top").offsetHeight + 4;
+  window.scrollTo({ top: Math.max(0, t.getBoundingClientRect().top + scrollY - off), behavior: RM ? "auto" : "smooth" });
+});
+
+/* =================== hero: rotating words, counters, parallax =================== */
+(() => {
+  const ws = $$("#rot span"); let i = 0;
+  if (RM) return;
+  setInterval(() => {
+    const cur = ws[i]; cur.classList.remove("on"); cur.classList.add("out");
+    setTimeout(() => cur.classList.remove("out"), 650);
+    i = (i + 1) % ws.length; ws[i].classList.add("on");
+  }, 2600);
+})();
+(() => {
+  const lines = ["صوّري… اختاري… واطلبي! 📸","جوعك ليه حل في ٣ ثواني 😋","المنيو كله في كاميرتك 💖","امسحي… والأكل جاي في السكة 🛵","طعم البيت على بُعد صورة 🏠"];
+  const el = $("#catchy"); let i = 0;
+  if (RM || !el) return;
+  setInterval(() => {
+    el.classList.add("swap");
+    setTimeout(() => { i = (i + 1) % lines.length; el.textContent = lines[i]; el.classList.remove("swap"); }, 350);
+  }, 2800);
+})();
+let counted = false;
+function countUp(){
+  if (counted) return; counted = true;
+  $$("[data-count]").forEach(el => {
+    const end = +el.dataset.count, suf = el.dataset.suf || "", t0 = performance.now(), dur = RM ? 1 : 1400;
+    const f = t => { const p = Math.min(1, (t - t0) / dur), v = Math.round(end * (1 - Math.pow(1 - p, 3)));
+      el.textContent = (p >= 1 && !suf ? "+" : "") + ar(v) + suf; if (p < 1) requestAnimationFrame(f); };
+    requestAnimationFrame(f);
+  });
+}
+let mx = 0, my = 0;
+const floats = $$(".float");
+function parallax(){
+  floats.forEach(f => {
+    const d = +f.dataset.depth || 1;
+    f.style.transform = `translate(${mx*d*6}px, ${my*d*6 - scrollY*d*.08}px)`;
+  });
+}
+onScroll();
+if (FINE && !RM) {
+  addEventListener("pointermove", e => {
+    mx = (e.clientX / innerWidth - .5) * 2; my = (e.clientY / innerHeight - .5) * 2;
+    if (scrollY < innerHeight * 1.2) requestAnimationFrame(parallax);
+  }, { passive:true });
+  /* 3D tilt on feature cards */
+  $$(".tilt").forEach(c => {
+    c.addEventListener("pointermove", e => {
+      if (!c.classList.contains("in")) return;
+      const r = c.getBoundingClientRect(), x = (e.clientX - r.left)/r.width - .5, y = (e.clientY - r.top)/r.height - .5;
+      c.style.transform = `perspective(700px) rotateY(${x*14}deg) rotateX(${-y*14}deg) translateY(-6px)`;
+    });
+    c.addEventListener("pointerleave", () => c.style.transform = "");
+  });
+  /* little heart trail behind the mouse */
+  let last = 0;
+  addEventListener("pointermove", e => {
+    const now = performance.now(); if (now - last < 70) return; last = now;
+    const s = document.createElement("span"); s.className = "spark"; s.textContent = Math.random() > .5 ? "♥" : "✦";
+    s.style.fontSize = (8 + Math.random()*8) + "px"; s.style.color = Math.random() > .5 ? "#e94f8a" : "#ffb3cf";
+    document.body.appendChild(s);
+    s.animate([{ transform:`translate(${e.clientX}px,${e.clientY}px) scale(1)`, opacity:.9 },
+               { transform:`translate(${e.clientX + (Math.random()-.5)*20}px,${e.clientY + 26}px) scale(.3)`, opacity:0 }],
+      { duration:700, easing:"ease-out" }).onfinish = () => s.remove();
+  }, { passive:true });
+}
+
+/* =================== toast =================== */
+let toastT;
+function toast(t){ const el = $("#toast"); el.textContent = t; el.classList.add("on"); clearTimeout(toastT); toastT = setTimeout(() => el.classList.remove("on"), 2000); }
+
+/* =================== QR =================== */
+function drawQR(){
+  const url = pageUrl();
+  if (typeof qrcode !== "function") return;
+  const qr = qrcode(0, "H"); qr.addData(url); qr.make();
+  const n = qr.getModuleCount(), cv = $("#qrc"), ctx = cv.getContext("2d"), S = cv.width, pad = 36, cell = (S - pad*2) / n;
+  const rr = (x,y,w,h,r) => { ctx.beginPath(); if (ctx.roundRect) ctx.roundRect(x,y,w,h,r); else ctx.rect(x,y,w,h); ctx.fill(); };
+  ctx.fillStyle = "#fff"; ctx.fillRect(0,0,S,S);
+  const finder = (r,c) => (r<7&&c<7) || (r<7&&c>=n-7) || (r>=n-7&&c<7);
+  ctx.fillStyle = "#5a2d1e";
+  for (let r=0;r<n;r++) for (let c=0;c<n;c++) if (qr.isDark(r,c) && !finder(r,c)) rr(pad + c*cell + .4, pad + r*cell + .4, cell-.8, cell-.8, cell*.35);
+  [[0,0],[0,n-7],[n-7,0]].forEach(([r,c]) => {
+    const x = pad + c*cell, y = pad + r*cell;
+    ctx.fillStyle = "#e94f8a"; rr(x, y, cell*7, cell*7, cell*2);
+    ctx.fillStyle = "#fff"; rr(x+cell, y+cell, cell*5, cell*5, cell*1.4);
+    ctx.fillStyle = "#5a2d1e"; rr(x+cell*2, y+cell*2, cell*3, cell*3, cell);
+  });
+  const cx = S/2, cy = S/2, R = S*.085;
+  ctx.fillStyle = "#fff"; ctx.beginPath(); ctx.arc(cx, cy, R*1.35, 0, Math.PI*2); ctx.fill();
+  ctx.fillStyle = "#e94f8a"; ctx.font = `${R*1.9}px sans-serif`; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+  ctx.fillText("♥", cx, cy + R*.12);
+  $("#posterImg").src = cv.toDataURL("image/png");
+}
+addEventListener("load", drawQR);
+$("#qrdl").onclick = () => {
+  Sound.play("pop");
+  const a = document.createElement("a"); a.download = "lolo-kitchen-qr.png"; a.href = $("#qrc").toDataURL("image/png"); a.click();
+};
+$("#qrprint").onclick = () => window.print();
+$("#share").onclick = async () => {
+  const url = pageUrl(); Sound.play("tick");
+  try {
+    if (navigator.share) await navigator.share({ title:"لولو كيتشن", text:"منيو لولو كيتشن 🌸", url });
+    else { await navigator.clipboard.writeText(url); toast("اتنسخ اللينك ✔"); }
+  } catch {}
+};
+</script>
+</body>
+</html>
